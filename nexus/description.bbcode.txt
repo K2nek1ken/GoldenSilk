@@ -62,6 +62,7 @@ All numbers are defaults.
 [list]
 [*]Tiered healing: 1 mask = 2 silk, 2 masks = 4, 3+ masks = 7 with a bonus (one more mask, or +2 silk and 2 s of invulnerability at full health). At full health you heal as many parts as you can afford and restore charges.
 [*]Heal parts 1.5x faster; charges lost one per hit; hazards take no charges.
+[*]Attacks hook any enemy, including flyers.
 [*]Salt builds up 2x slower; longer down-attack dash; short invulnerability while hooked.
 [*][i]Experimental:[/i] the Clawline hooks Hornet onto the enemy for 1 s.
 [/list]

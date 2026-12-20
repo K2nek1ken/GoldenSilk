@@ -1,4 +1,4 @@
-// GoldenSilk 1.0.0 — BepInEx 5 + HarmonyX plugin for Hollow Knight: Silksong
+// GoldenSilk 1.0.1 — BepInEx 5 + HarmonyX plugin for Hollow Knight: Silksong
 // Код написан по дизассемблированному Assembly-CSharp.dll; собирается, но в игре проверяется вручную.
 using System;
 using System.Collections.Generic;
@@ -15,7 +15,7 @@ using UnityEngine;
 
 namespace GoldenSilk
 {
-    [BepInPlugin(Guid, "GoldenSilk", "1.0.0")]
+    [BepInPlugin(Guid, "GoldenSilk", "1.0.1")]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "local.goldensilk";
@@ -97,7 +97,7 @@ namespace GoldenSilk
         internal static ConfigEntry<bool> SeafarerHeal, SeafarerPipsOnePerHit, SeafarerHazardKeepsPips, KeepCrestStateOnBench, LinecasterFree, SeafarerHookInvuln;
         internal static ConfigEntry<float> SeafarerHealSpeed, SeafarerFullHealInvuln, SeafarerSaltMult, SeafarerDownstabMult;
         internal static ConfigEntry<int> SeafarerMaskCost, HunterHitsToBreak, SeafarerFullHealSilk;
-        internal static ConfigEntry<bool> SeafarerHarpoonHook;
+        internal static ConfigEntry<bool> SeafarerHarpoonHook, SeafarerHookAnyEnemy;
         internal static ConfigEntry<float> SeafarerHarpoonHold, SeafarerHookInvulnSeconds, SeafarerHookRecoilSeconds, SeafarerHookDashSpeed;
         internal static ConfigEntry<bool> BossToughness;
         internal static ConfigEntry<float> BossDamageMult, BossLateDamageMult, BossLateFraction;
@@ -216,6 +216,7 @@ namespace GoldenSilk
             SeafarerHookDashSpeed = Config.Bind("Seafarer", "HarpoonHookDashSpeed", 30f, "Зацеп гарпуном: скорость рывка к врагу.");
             SeafarerHookInvulnSeconds = Config.Bind("Seafarer", "HookInvulnerabilitySeconds", 0.6f, "Сколько секунд с начала зацепа Хорнет неуязвима (чтобы враги не сбивали атаку сразу).");
             SeafarerHarpoonHold = Config.Bind("Seafarer", "HarpoonHookHoldSeconds", 1f, "Сколько секунд Хорнет висит на враге после зацепа гарпуном, если ничего не нажимать (штатный зацеп знака - 0.35 с).");
+            SeafarerHookAnyEnemy = Config.Bind("Seafarer", "HookAnyEnemy", true, "Обычные удары Мореплавательницы цепляются за любых врагов, в том числе за тех, кому игра это запрещает (летуны и др.). false - как в игре.");
             SeafarerHarpoonHook = Config.Bind("Seafarer", "HarpoonHooksEnemy", true, "ЭКСПЕРИМЕНТ: второй удар гарпуна (рывок к врагу) не отскакивает, а цепляет Хорнет за врага, как зацеп Мореплавательницы.");
             SeafarerPipsOnePerHit = Config.Bind("Seafarer", "ChargesLoseOnePerHit", true, "Заряды улучшенного знака исчезают по одному за полученный удар, а не все разом.");
             SeafarerHazardKeepsPips = Config.Bind("Seafarer", "HazardsDontTakeCharges", true, "Шипы, лава, кислота, ямы и прочие ловушки не снимают заряды.");
@@ -3260,8 +3261,10 @@ namespace GoldenSilk
                 var pd = PlayerData.instance;
                 if (pd != null && pd.health < pd.CurrentMaxHealth)
                 {
-                    try { pd.AddHealth(1); } catch { }
-                    Plugin.Log.LogInfo("seafarer full heal: +1 extra mask");
+                    // через HeroController: PlayerData.AddHealth не шлёт HeroHealed, и маска не появлялась на экране
+                    planActive = false;                                              // чтобы наш же патч не посчитал это лечение
+                    try { hc.AddHealth(1); } catch { }
+                    Plugin.Log.LogInfo("seafarer full heal: +1 extra mask (" + pd.health + "/" + pd.CurrentMaxHealth + ")");
                 }
                 else
                 {
@@ -3520,6 +3523,30 @@ namespace GoldenSilk
                 try { hookHero.RemoveInvulnerabilitySource(HookInvulnSource); } catch { }
                 hookHero = null;
             }
+        }
+    }
+
+    // Игра запрещает зацеп ударом за часть врагов (компонент SeafarerHookCondition с IsAllowed = false - летуны и др.),
+    // а гарпуном мод цепляет за всех. Чтобы было одинаково - разрешаем и ударам.
+    [HarmonyPatch(typeof(HutongGames.PlayMaker.Actions.CheckSeafarerHookCondition), "OnEnter")]
+    static class Patch_SeafarerHookAnyEnemy
+    {
+        static readonly HashSet<string> logged = new HashSet<string>();
+        static bool Prefix(HutongGames.PlayMaker.Actions.CheckSeafarerHookCondition __instance)
+        {
+            var f = __instance.Fsm;
+            if (!Plugin.SeafarerHookAnyEnemy.Value || f == null || f.Name != "Crest Attacks") return true;
+            GameObject go = null;
+            try { go = __instance.HookTarget.GetSafe(__instance); } catch { }
+            var cond = go == null ? null : go.GetComponent<SeafarerHookCondition>();
+            if (cond == null || cond.IsAllowed) return true;                        // игра и так разрешает
+            var hm = go.GetComponentInParent<HealthManager>();
+            if (hm == null || hm.hp <= 0) return true;
+            if (logged.Add(go.name)) Plugin.Log.LogInfo("seafarer hook: allowing hook on '" + go.name + "' (game forbids it)");
+            if (__instance.StoreHookAllowed != null) __instance.StoreHookAllowed.Value = true;
+            if (__instance.HookAllowed != null) f.Event(__instance.HookAllowed);
+            __instance.Finish();
+            return false;
         }
     }
 

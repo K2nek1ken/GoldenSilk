@@ -69,6 +69,7 @@ All values below are defaults; every one of them can be changed in the config (t
 - Upgraded crest charges are lost **one per hit**, not all at once; spikes, lava, acid and pits take no charges.
 - Salt builds up 2x slower.
 - The down-attack dash is 1.3x longer.
+- Attacks can hook **any** enemy, including flyers that the base game does not allow to hook.
 - While hooked onto an enemy, Hornet is invulnerable for the first 0.6 s.
 - *(Experimental)* **Clawline hooks the enemy:** after the needle hits, Hornet dashes in with the hook animation and latches onto the enemy for 1 s, invulnerable from the dash until the first 0.6 s of the hook. From there she can attack, jump, dash or drop as with the crest's own hook.
 - **Benches** keep the Hunter's focus and the Seafarer's charges.

@@ -2,6 +2,10 @@
 
 The detailed per-version history (in Russian) is in [CHANGELOG.ru.md](CHANGELOG.ru.md).
 
+## 1.0.1
+- Seafarer: the extra mask after a 3-mask heal now actually shows up (it was added without the heal event before).
+- Seafarer: normal attacks can hook any enemy, including ones the game forbids (flyers and others), the same as the Clawline (`Seafarer > HookAnyEnemy`).
+
 ## 1.0.0
 First public release under the MIT license. Everything from the 0.9.x test builds, see the README for the full feature list:
 - silk economy (cheaper skills and healing, silk from the Needolin, Clawline, Sharpdart and Cross Stitch parries);
