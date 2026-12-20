@@ -64,7 +64,7 @@ All values below are defaults; every one of them can be changed in the config (t
 | Seafarer *(DLC)* | See below |
 
 **Seafarer:**
-- **Tiered healing:** 1 missing mask costs 2 silk (one part of the animation), 2 masks cost 4 (two parts), 3+ masks cost 7 (three parts). After a 3-mask heal Hornet heals one more mask if one is missing; at full health she gets +2 silk and 2 s of invulnerability instead. You can heal with just 2 silk. At full health you heal as many parts as you can afford, and each part restores a charge.
+- **Tiered healing:** 1 missing mask costs 2 silk (one part of the animation), 2 masks cost 4 (two parts), 3+ masks cost 7 (three parts). After a 3-mask heal Hornet heals one more mask if one is missing; at full health she gets +2 silk and 2 s of invulnerability instead. You can heal with just 2 silk. At full health the upgraded crest heals as many "virtual masks" as charges are missing (each part restores a charge, silk is spent as for that many masks) and gives 1 s of invulnerability afterwards. At full health with all charges in place, the bind button does nothing.
 - Every heal part is 1.5x faster.
 - Upgraded crest charges are lost **one per hit**, not all at once; spikes, lava, acid and pits take no charges.
 - Salt builds up 2x slower.

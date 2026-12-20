@@ -60,7 +60,8 @@ All numbers are defaults.
 [*][b]Witch[/b]: heal cap 3/4/5, free mask on heal, 25% faster heal, smart pogo off spikes and jump pads.
 [*][b]Seafarer (DLC)[/b]:
 [list]
-[*]Tiered healing: 1 mask = 2 silk, 2 masks = 4, 3+ masks = 7 with a bonus (one more mask, or +2 silk and 2 s of invulnerability at full health). At full health you heal as many parts as you can afford and restore charges.
+[*]Tiered healing: 1 mask = 2 silk, 2 masks = 4, 3+ masks = 7 with a bonus (one more mask, or +2 silk and 2 s of invulnerability at full health). At full health the upgraded crest heals as many parts as charges are missing (silk as for that many masks) and gives 1 s of invulnerability.
+[*]The bind button does nothing when it would give nothing (full health; except Beast/Witch damage, Architect tool refill, Seafarer charges, maggots, curse; optional exception for the bell tool).
 [*]Heal parts 1.5x faster; charges lost one per hit; hazards take no charges.
 [*]Attacks hook any enemy, including flyers.
 [*]Salt builds up 2x slower; longer down-attack dash; short invulnerability while hooked.

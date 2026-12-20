@@ -95,6 +95,9 @@ namespace GoldenSilk
         internal static ConfigEntry<bool> ShowNotes;
         internal static ConfigEntry<float> MultiHitBreakDelay, WraithBreakDelay;
         internal static ConfigEntry<bool> SeafarerHeal, SeafarerPipsOnePerHit, SeafarerHazardKeepsPips, KeepCrestStateOnBench, LinecasterFree, SeafarerHookInvuln;
+        internal static ConfigEntry<float> SeafarerFullHpHealInvuln;
+        internal static ConfigEntry<bool> BlockUselessBind;
+        internal static ConfigEntry<bool> BellAllowsBind;
         internal static ConfigEntry<float> SeafarerHealSpeed, SeafarerFullHealInvuln, SeafarerSaltMult, SeafarerDownstabMult;
         internal static ConfigEntry<int> SeafarerMaskCost, HunterHitsToBreak, SeafarerFullHealSilk;
         internal static ConfigEntry<bool> SeafarerHarpoonHook, SeafarerHookAnyEnemy;
@@ -207,10 +210,13 @@ namespace GoldenSilk
             RememberSilk = Config.Bind("Silk", "RememberSilkBetweenSessions", true, "Запоминать шёлк при выходе и возвращать при загрузке сохранения.");
             MultiHitBreakDelay = Config.Bind("MultiHit", "BreakDelaySeconds", 0.2f, "Двухфазные удары: вырваться можно только через столько секунд ПОСЛЕ первого удара (урон уже получен). Нажатия раньше не считаются и не копятся.");
             WraithBreakDelay = Config.Bind("Wraith", "BreakDelaySeconds", 0.4f, "Из хватки Wraith можно вырваться только через столько секунд после захвата (она успевает ударить по тикам).");
-            SeafarerHeal = Config.Bind("Seafarer", "TieredHeal", true, "Лечение Мореплавательницы по частям: 1 маска = MaskCost шёлка (одна часть анимации), 2 маски = 2 x MaskCost (две части), 3 маски = HealSilkCost (три части) с бонусом (см. FullHealBonusSilk). При полном здоровье - столько частей, сколько хватает шёлка (каждая восстанавливает заряд).");
+            SeafarerHeal = Config.Bind("Seafarer", "TieredHeal", true, "Лечение Мореплавательницы по частям: 1 маска = MaskCost шёлка (одна часть анимации), 2 маски = 2 x MaskCost (две части), 3 маски = HealSilkCost (три части) с бонусом (см. FullHealBonusSilk). При полном здоровье улучшенный знак лечит столько частей, сколько не хватает зарядов (шёлк - как за столько масок), плюс короткая неуязвимость.");
             SeafarerMaskCost = Config.Bind("Seafarer", "MaskCost", 2, "Цена одной маски в лечении Мореплавательницы.");
             SeafarerHealSpeed = Config.Bind("Seafarer", "HealSpeed", 1.5f, "Во сколько раз быстрее каждая часть лечения Мореплавательницы.");
             SeafarerFullHealInvuln = Config.Bind("Seafarer", "FullHealInvulnerabilitySeconds", 2f, "Полное лечение (3 маски за раз), после которого здоровье уже полное: столько секунд неуязвимости.");
+            BlockUselessBind = Config.Bind("Bind", "BlockUselessBind", true, "Кнопка лечения ничего не делает, если лечение ничего не даст: полное здоровье, и при этом знак не даёт ничего другого. Зверь и Ведьма - всегда можно (урон); Архитектор - можно, если есть что пополнить из инструментов; Мореплавательница (улучшенная) - если не хватает зарядов. С личинками и проклятием - всегда можно.");
+            BellAllowsBind = Config.Bind("Bind", "BellAllowsAnyBind", false, "Если надет колокол (Bell Bind, щит при лечении), ограничение BlockUselessBind не действует: лечиться можно всегда.");
+            SeafarerFullHpHealInvuln = Config.Bind("Seafarer", "FullHealthHealInvulnerabilitySeconds", 1f, "Лечение при полном здоровье (части лечения идут на заряды): столько секунд неуязвимости после него.");
             SeafarerFullHealSilk = Config.Bind("Seafarer", "FullHealBonusSilk", 2, "Полное лечение (3 маски за раз), после которого здоровье уже полное: столько шёлка в подарок. Если не хватает ещё маски - вместо этого лечится и она.");
             SeafarerHookRecoilSeconds = Config.Bind("Seafarer", "HarpoonHookRecoilSeconds", 0f, "Зацеп гарпуном: длительность короткого отката от врага перед рывком к нему.");
             SeafarerHookDashSpeed = Config.Bind("Seafarer", "HarpoonHookDashSpeed", 30f, "Зацеп гарпуном: скорость рывка к врагу.");
@@ -3181,6 +3187,37 @@ namespace GoldenSilk
         }
     }
 
+    // ================= БЕСПОЛЕЗНОЕ ЛЕЧЕНИЕ =================
+    // При полном здоровье "Can Bind?" получает false от CanBind, и кнопка просто не срабатывает.
+    [HarmonyPatch(typeof(HeroController), "CanBind")]
+    static class Patch_BlockUselessBind
+    {
+        static void Postfix(HeroController __instance, ref bool __result)
+        {
+            if (!__result || !Plugin.BlockUselessBind.Value) return;
+            try { if (IsUseless(__instance)) __result = false; } catch { }
+        }
+
+        static bool IsUseless(HeroController hc)
+        {
+            var pd = PlayerData.instance;
+            if (pd == null || hc == null) return false;
+            if (pd.health < pd.CurrentMaxHealth) return false;
+            if (pd.IsAnyCursed || hc.cState.isMaggoted) return false;
+            if (Plugin.BellAllowsBind.Value)
+            {
+                var bell = ToolItemManager.GetToolByName("Bell Bind");
+                if (bell != null && bell.IsEquipped) return false;
+            }
+            string id = pd.CurrentCrestID ?? "";
+            if (id == "Warrior" || id == "Witch") return false;
+            if (id == "Toolmaster") return !ToolItemManager.TryReplenishTools(false, ToolItemManager.ReplenishMethod.QuickCraft);
+            var v2 = GlobalSettings.Gameplay.SeafarerV2Crest;
+            if (v2 != null && v2.IsEquipped) return hc.SeafarerV2State.PipsLeft >= 3;
+            return true;
+        }
+    }
+
     // ================= МОРЕПЛАВАТЕЛЬНИЦА (Seafarer, DLC) =================
     static class Seafarer
     {
@@ -3202,7 +3239,7 @@ namespace GoldenSilk
 
         // ---- план лечения: считается в "Can Bind?" (там же игра кладёт цену) ----
         static int planLoops, healsDone;
-        static bool planFull, planActive;
+        static bool planFull, planActive, planFullHp;
 
         // Возвращает цену лечения для Мореплавательницы или 0, если план не применяется.
         public static int PlanHeal(int fullCost)
@@ -3213,8 +3250,20 @@ namespace GoldenSilk
             if (pd == null) return 0;
             int mask = Mathf.Max(1, Plugin.SeafarerMaskCost.Value);
             int missing = Mathf.Max(0, pd.CurrentMaxHealth - pd.health);
-            // при полном здоровье лечимся, насколько хватает шёлка: каждая часть восстанавливает заряд (BindCompleted)
+            // при полном здоровье: улучшенный знак лечит столько "виртуальных масок", сколько не хватает зарядов
+            // (каждая часть лечения восстанавливает заряд), и шёлк берётся как за столько же масок; без зарядов - по шёлку
             int want = missing >= 3 || missing == 0 ? 3 : missing;
+            planFullHp = missing == 0;
+            if (planFullHp)
+            {
+                try
+                {
+                    var v2 = GlobalSettings.Gameplay.SeafarerV2Crest;
+                    var hc0 = HeroController.instance;
+                    if (v2 != null && v2.IsEquipped && hc0 != null) want = Mathf.Clamp(3 - hc0.SeafarerV2State.PipsLeft, 1, 3);  // при полных зарядах сюда не дойдёт (BlockUselessBind)
+                }
+                catch { }
+            }
             int silk = pd.silk;
             int n = want;
             while (n > 1 && silk < CostFor(n, fullCost, mask)) n--;
@@ -3255,6 +3304,11 @@ namespace GoldenSilk
             if (!planActive || !InBindState("Heal")) return;
             healsDone++;
             if (healsDone < planLoops) return;
+            if (planFullHp && Plugin.SeafarerFullHpHealInvuln.Value > 0f)
+            {
+                MultiHit.GrantInvuln(hc, Plugin.SeafarerFullHpHealInvuln.Value);    // компенсация за шёлк, потраченный на заряды
+                Plugin.Log.LogInfo("seafarer heal at full health: " + planLoops + " part(s) for charges, invulnerability " + Plugin.SeafarerFullHpHealInvuln.Value + " s");
+            }
             if (planFull)
             {
                 // вылечили 3 маски за раз: не хватает ещё одной - лечим и её, здоровье уже полное - 2 шёлка и неуязвимость

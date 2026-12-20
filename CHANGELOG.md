@@ -5,6 +5,8 @@ The detailed per-version history (in Russian) is in [CHANGELOG.ru.md](CHANGELOG.
 ## 1.0.1
 - Seafarer: the extra mask after a 3-mask heal now actually shows up (it was added without the heal event before).
 - Seafarer: normal attacks can hook any enemy, including ones the game forbids (flyers and others), the same as the Clawline (`Seafarer > HookAnyEnemy`).
+- Seafarer (upgraded crest), healing at full health: heals as many "virtual masks" as charges are missing (each part restores a charge), costs the same silk as that many masks (2 / 4 / 7) and gives 1 s of invulnerability afterwards (`Seafarer > FullHealthHealInvulnerabilitySeconds`).
+- The bind button does nothing when binding would give nothing (`Bind > BlockUselessBind`). At full health it still works for Beast and Witch (damage), for Architect when there are tools to refill, and for the upgraded Seafarer when charges are missing. Always works while maggoted or cursed. With the bell tool (shield on bind) equipped, the limit can be lifted with `Bind > BellAllowsAnyBind` (off by default).
 
 ## 1.0.0
 First public release under the MIT license. Everything from the 0.9.x test builds, see the README for the full feature list:
