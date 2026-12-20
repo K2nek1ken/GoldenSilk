@@ -1,0 +1,13 @@
+# Changelog
+
+The detailed per-version history (in Russian) is in [CHANGELOG.ru.md](CHANGELOG.ru.md).
+
+## 1.0.0
+First public release under the MIT license. Everything from the 0.9.x test builds, see the README for the full feature list:
+- silk economy (cheaper skills and healing, silk from the Needolin, Clawline, Sharpdart and Cross Stitch parries);
+- fair contact damage, peaceful creatures, stunned enemies;
+- breaking free from two-hit attacks, the Wraith and other grabs (only after the first hit has landed);
+- crest rework, including the Sea of Sorrow Seafarer crest (tiered healing, charges lost one per hit, Clawline hook *experimental*);
+- tougher bosses without breaking phase changes;
+- focus attack, Drifter's Cloak, flyers, tools, cutscene skipping, custom Needolin tracks, HUD icons near Hornet;
+- flying enemies now hurt with 85% of their hitbox instead of 60% (old default values in an existing config are migrated automatically).

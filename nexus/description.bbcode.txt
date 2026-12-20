@@ -1,0 +1,129 @@
+[size=6][b]GoldenSilk[/b][/size]
+[i]A gameplay overhaul for Hollow Knight: Silksong, including the Sea of Sorrow DLC.[/i]
+by [b]neko-chan[/b]
+
+GoldenSilk makes silk the center of the economy, makes combat fairer, adds quality-of-life fixes, reworks several crests and makes bosses tougher so fights last longer. [b]Every feature has its own switch and numbers in the config[/b], so you can keep only what you like.
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*][url=https://github.com/BepInEx/BepInEx/releases]BepInEx 5[/url] (x64, Mono)
+[*]Optional: [url=https://github.com/BepInEx/BepInEx.ConfigurationManager]Configuration Manager[/url] to change settings in game
+[/list]
+
+[size=4][b]Installation[/b][/size]
+[list=1]
+[*]Install BepInEx 5 and run the game once.
+[*]Unpack the archive into the game folder. The mod lives in [i]BepInEx/plugins/GoldenSilk/[/i].
+[*]Settings: [i]BepInEx/config/local.goldensilk.cfg[/i].
+[/list]
+If you have an old [i]GoldenSilk.dll[/i] directly in [i]BepInEx/plugins[/i], delete it.
+
+[size=5][b]Features[/b][/size]
+All numbers are defaults.
+
+[size=4][b]Silk and healing[/b][/size]
+[list]
+[*]Silk skills cost [b]3[/b] silk instead of 4 (each cost can be set separately); the Flea Charm egg lowers them by 1.
+[*]Healing costs [b]7[/b] silk instead of 9 (9 on Beast and Architect), the animation is 15% slower.
+[*]Silk Hearts: 1 silk every 0.3 s. Silk is remembered between sessions.
+[*]Extra silk for hitting enemies whose body deals more than 1 mask.
+[*][b]Clawline[/b] returns 2 silk on enemies, 1 on rings and Bounce Pods.
+[*][b]Cross Stitch[/b]: a successful parry refunds the cost and gives +3 silk.
+[*][b]Rune Rage[/b]: 1.5x faster; runes strike enemies' bodies and surround them.
+[*][b]Sharpdart[/b]: silk from every enemy hit (up to 4 per dash).
+[*][b]Pale Nails[/b]: 1.5x faster [i](experimental)[/i].
+[/list]
+
+[size=4][b]Fair combat[/b][/size]
+[list]
+[*]Enemy [b]bodies[/b] only hurt while moving; attacks hurt as usual.
+[*]Flyers only hurt with the center 85% of their hitbox.
+[*]Short contact immunity after a body hit and during a dash.
+[*]Stunned enemies and bosses and peaceful creatures deal no contact damage.
+[*]Invulnerability until the heal animation ends, +0.3 s. I-frames after a hit are 25% longer.
+[*]Magnetite Dice: a growing chance to negate a hit (5% to 60%).
+[/list]
+
+[size=4][b]Breaking free[/b][/size]
+[list]
+[*][b]Two-hit attacks[/b]: press attack or a silk skill after the first hit (+0.2 s) to skip the second one. Attack makes Hornet strike back; a skill makes her hover and cast it; Cross Stitch counts as a successful parry.
+[*][b]Wraith[/b]: break free 0.4 s after being grabbed, with a silk reward.
+[*][b]Other grabs[/b] (Dustroach and others): break free 0.3 s after the grab.
+[/list]
+
+[size=4][b]Crests[/b][/size]
+[list]
+[*][b]Hunter[/b]: combo damage x1.15 (+0.05 per upgrade); upgraded focus breaks only on the second hit.
+[*][b]Wanderer[/b]: crit chance x0.8.
+[*][b]Reaper[/b]: silk payout x0.72; longer Reaper mode per upgrade.
+[*][b]Beast[/b]: longer rage, heal cap 4/5/6, damage does not end rage, free mask on heal.
+[*][b]Witch[/b]: heal cap 3/4/5, free mask on heal, 25% faster heal, smart pogo off spikes and jump pads.
+[*][b]Seafarer (DLC)[/b]:
+[list]
+[*]Tiered healing: 1 mask = 2 silk, 2 masks = 4, 3+ masks = 7 with a bonus (one more mask, or +2 silk and 2 s of invulnerability at full health). At full health you heal as many parts as you can afford and restore charges.
+[*]Heal parts 1.5x faster; charges lost one per hit; hazards take no charges.
+[*]Salt builds up 2x slower; longer down-attack dash; short invulnerability while hooked.
+[*][i]Experimental:[/i] the Clawline hooks Hornet onto the enemy for 1 s.
+[/list]
+[*]Benches keep the Hunter's focus and the Seafarer's charges.
+[/list]
+
+[size=4][b]Focus attack[/b][/size]
+[list]
+[*]Charges 40% faster and starts charging right away, even during a normal attack.
+[*]Every hit deals at least 1.5x needle damage.
+[/list]
+
+[size=4][b]Bosses[/b][/size]
+[list]
+[*]Bosses and mini-bosses take half damage, and a third below half health: the second half of the fight is longer.
+[*]HP is not changed, so phase changes stay where they are.
+[/list]
+
+[size=4][b]Needolin[/b][/size]
+[list]
+[*]1-second ticks: costs 1 silk with no listeners, gives 1 silk per listening creature (up to 3). Creatures can break free.
+[*]NPCs are free and never break free; bells, gates and mechanisms are not touched, so music puzzles work.
+[*]Reactions 3x faster; Weaver gates open in 1.5 s.
+[*][b]Custom tracks[/b]: drop .ogg / .wav files into [i]plugins/GoldenSilk/needolin[/i].
+[/list]
+
+[size=4][b]Tools[/b][/size]
+[list]
+[*]Healing restores used-up red tools for shell shards (once per tool until a bench).
+[*]Cogwork Flier max 5; Barbed Wire x3 damage; Silkspeed Anklets burn silk 2x slower.
+[*]Warding Bell returns the heal silk and hurts the attacker.
+[*]Always-on magnets for rosaries and shell shards; magnet tools cover the whole screen.
+[*]Double Plasmium Phial and Flea Brew capacity; shell shard cap 600; currency safe in acid and lava.
+[*]Linecaster casts for free.
+[/list]
+
+[size=4][b]Movement and quality of life[/b][/size]
+[list]
+[*]Drifter's Cloak opens on jump + straight down, no double jump needed.
+[*]Prototype sprint before Swift Step [i](experimental)[/i]; longer coyote time and jump buffer.
+[*]Flyers stay within reach and retreat 2x slower.
+[*]Frost builds 2x slower while moving.
+[*]Built-in Compass, automatic Quill.
+[*]Silver Bells drop 2x more often; 1.3x more time for timed meat deliveries.
+[/list]
+
+[size=4][b]Interface and cutscenes[/b][/size]
+[list]
+[*]Icons next to Hornet: heal, skill, Clawline and red tools ready (idea from CharacterAttachedHud).
+[*]Hold Start (Esc) to speed up cutscenes 3x, hold 1.2 s to skip them. Optional auto-skip for Bell Beast and submarine rides.
+[*]Short "GoldenSilk:" notes in item descriptions (English and Russian), can be turned off.
+[/list]
+
+[size=4][b]Compatibility[/b][/size]
+Uses Harmony patches. May conflict with mods that change the same things (healing cost, skills, Needolin, magnets, contact damage, HUD icons, custom Needolin songs). Disable the matching feature in the config.
+
+[size=4][b]Source and license[/b][/size]
+Source code, the full feature list and the changelog: [url=https://github.com/K2nek1ken/GoldenSilk]https://github.com/K2nek1ken/GoldenSilk[/url]
+Bug reports and suggestions: [url=https://github.com/K2nek1ken/GoldenSilk/issues]GitHub Issues[/url]
+License: MIT.
+
+GoldenSilk is a fan mod and is not affiliated with or endorsed by Team Cherry.
+
+[size=4][b]На русском[/b][/size]
+Полное описание на русском: [url=https://github.com/K2nek1ken/GoldenSilk/blob/main/README.ru.md]README.ru.md[/url]. Мод полностью поддерживает русский язык игры.
