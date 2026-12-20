@@ -24,9 +24,10 @@ To uninstall, delete the `BepInEx/plugins/GoldenSilk` folder. An old `GoldenSilk
 
 All values below are defaults; every one of them can be changed in the config (the section is given in brackets).
 
-### Silk and healing (`Silk`, `Skills`)
+### Silk and healing (`Silk`, `Skills`, `Bind`)
 - Silk skills cost **3** silk instead of 4. Each skill's cost can be set separately. The Flea Charm egg lowers every skill's cost by 1 (at full health, as in the base game).
 - Healing costs **7** silk instead of 9 (still 9 on the Beast and Architect crests) and the heal animation is 15% slower.
+- **No useless binds** (`Bind`): at full health the bind button does nothing unless binding gives you something: Beast and Witch always (damage), Architect when there are tools to refill, the upgraded Seafarer when charges are missing, any crest while maggoted or cursed. With the bell tool (shield on bind) equipped, the limit can be lifted with `BellAllowsAnyBind` (off by default).
 - Silk Hearts regenerate 1 silk every 0.3 s.
 - Hitting an enemy whose body deals more than 1 mask gives +1 silk per extra mask.
 - Silk is remembered between sessions.
