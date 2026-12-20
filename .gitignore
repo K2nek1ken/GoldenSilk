@@ -4,6 +4,5 @@ obj/
 *.suo
 .vs/
 .idea/
-*.dll
 *.pdb
 *.zip

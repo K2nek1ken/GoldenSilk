@@ -1,0 +1,30 @@
+# GoldenSilk notes (en): "GoldenSilk: <text>" is appended to the original game description.
+# Players of a language without its own notes file get the English notes (notes.en.txt).
+# Format: Sheet/KEY = text
+
+UI/INV_DESC_SKILL_THROW = costs 3 Silk instead of 4.
+UI/INV_DESC_SKILL_SPHERE = costs 3 Silk instead of 4.
+UI/INV_DESC_SKILL_PARRY = costs 3 Silk instead of 4. A successful parry refunds its cost and gives 3 more Silk.
+UI/INV_DESC_SKILL_SILKBOMB = Wind-up and recovery are 1.5x faster, and the runes strike nearby enemies directly.
+UI/INV_DESC_SKILL_SILKDASH = costs 3 Silk instead of 4. Each enemy it hits gives Silk like a needle strike (up to 4 per dash).
+UI/INV_DESC_SKILL_NEEDOLIN = the song ticks once a second. With nobody listening a tick costs 1 Silk; every listening creature or foe gives 1 Silk per tick (up to 3), but may break free. Listening NPCs neither cost nor give Silk. Weaver gates open after 1.5 seconds of playing.
+UI/INV_DESC_SKILL_SPRINT = before you learn it, the dash button already starts a slower sprint (75% speed) with no dash. This talent adds the dash and full sprint speed.
+UI/INV_DESC_SKILL_HARPOON = hitting a foe returns 2 Silk; hitting a ring or Bounce Pod returns 1 Silk.
+UI/INV_DESC_QUILL = you start with it.
+Tools/CREST_HUNTER_DESC = combo strikes deal 15% more damage, and 5% more with each crest upgrade. Healing costs 7 Silk.
+Tools/CREST_HUNTER_UPGRADED_DESC = combo strikes deal 15% more damage, and 5% more with each crest upgrade. Healing costs 7 Silk.
+Tools/CREST_PILGRIM_DESC = critical hit chance is 80% of normal, plus 5% with each crest upgrade. Healing costs 7 Silk.
+Tools/CREST_REAPER_DESC = Silk gained from foes is reduced to 72%, but Reaper mode lasts 15% longer with each crest upgrade. Healing costs 7 Silk.
+Tools/CREST_WARRIOR_DESC = Fury lasts 25% longer with each crest upgrade and is not broken by taking damage. It heals up to 4 / 5 / 6 masks (by upgrade). Every bind grants a free mask.
+Tools/CREST_WITCH_DESC = leeched life is capped at 3 / 4 / 5 masks (by upgrade). Binding is 25% faster and grants a free mask. Healing costs 7 Silk.
+Tools/CREST_SPELL_DESC = Healing costs 7 Silk.
+Tools/BARBED_WIRE_DESC = its damage is tripled.
+Tools/BELL_BIND_DESC = returns the Silk spent on healing (once every 15 seconds) and strikes the attacker for 10 damage.
+Tools/COGWORK_FLIER_DESC = at most 5 can be active at once.
+Tools/MAGNETITE_DICE_DESC = the chance to negate a hit starts at 5%, grows 1.5 times after every hit without a proc, and is capped at 60%.
+Tools/ROSARY_MAGNET_DESC = magnets are always on; with this brooch equipped the pull reaches the whole screen. Shell shards are attracted too.
+Tools/MUSICIAN_CHARM_DESC = listening creatures break free from the Needolin 15% less often.
+Tools/SPRINTMASTER_DESC = Silk burns twice as slowly.
+Tools/FLEA_BREW_DESC = the flask holds twice as much, and refilling from a vendor fills it completely.
+Tools/SYRINGE_LIFEBLOOD_DESC = the flask holds twice as much, and refilling from a vendor fills it completely.
+Tools/COMPASS_DESC = always active and takes no slot.

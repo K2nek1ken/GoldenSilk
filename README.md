@@ -16,6 +16,8 @@ GoldenSilk is a fan mod. It is not affiliated with or endorsed by Team Cherry.
 2. Unpack the release archive into the game folder. The mod lives in `BepInEx/plugins/GoldenSilk/` (`GoldenSilk.dll`, `notes.*.txt`, the `hud` and `needolin` folders).
 3. Start the game. The config appears at `BepInEx/config/local.goldensilk.cfg`. [Configuration Manager](https://github.com/BepInEx/BepInEx.ConfigurationManager) works too.
 
+**Without the release archive:** the ready-to-use mod is also in the [`files`](files) folder of this repository (`GoldenSilk.dll`, `notes.*.txt` and the `hud` and `needolin` folders). Create `BepInEx/plugins/GoldenSilk` in the game folder and copy the contents of `files` there.
+
 To uninstall, delete the `BepInEx/plugins/GoldenSilk` folder. An old `GoldenSilk.dll` directly in `BepInEx/plugins` must be removed, otherwise the mod loads twice.
 
 ## Features
